@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robotic Sprayer Dashboard</title>
+    <meta name="theme-color" content="#0a1640" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Robotic Sprayer Dashboard</h1>
+      <div class="conn">
+        <button id="connectBtn" class="primary">Connect Bluetooth</button>
+        <button id="disconnectBtn">Disconnect</button>
+      </div>
+      <span id="status" class="status">Bluetooth is not connected</span>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Movement</h2>
+        <div class="grid-move">
+          <button id="btnTurnLeft">Turn Left</button>
+          <button id="btnForward" class="primary">Foward</button>
+          <button id="btnTurnRight">Turn Right</button>
+
+          <button id="btnSideLeft">SideLeft</button>
+          <button id="btnSpin">Spin</button>
+          <button id="btnSideRight">Side Right</button>
+
+          <button id="btnStop" class="danger">Stop</button>
+          <button id="btnBackward">Reverse</button>
+        </div>
+
+        <label class="slider">
+          <span>Speed: <strong id="speedValue">50</strong>%</span>
+          <input id="speedRange" type="range" min="0" max="100" value="50" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Sprayer</h2>
+        <div class="spray-controls">
+          <button id="sprayOn" class="primary">Spray</button>
+          <button id="sprayOff">Stop Spray</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Positions</h2>
+        <div class="positions">
+          <div class="pos-row">
+            <span>Gripper Position:</span>
+            <strong id="gripperPos" class="pos green">-</strong>
+          </div>
+          <div class="pos-actions">
+            <button id="gripUp">Up</button>
+            <button id="gripMid">Middle</button>
+            <button id="gripDown">Down</button>
+          </div>
+
+          <div class="pos-row">
+            <span>Arm Position:</span>
+            <strong id="armPos" class="pos yellow">-</strong>
+          </div>
+          <div class="pos-actions">
+            <button id="armDown">Down</button>
+            <button id="armUp">Up</button>
+          </div>
+
+          <div class="pos-row">
+            <span>Base Position:</span>
+            <strong id="basePos" class="pos red">-</strong>
+          </div>
+          <div class="pos-actions">
+            <button id="baseLeft">Left</button>
+            <button id="baseMid">Middle</button>
+            <button id="baseRight">Right</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Logs</h2>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Bluetooth: Web Bluetooth (BLE) using Nordic UART Service</span>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+  </html>
+
+
